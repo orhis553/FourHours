@@ -16,5 +16,6 @@ if exist('OCTAVE_VERSION','builtin') || isempty(ver('simulink'))
     return
 end
 report.native=fh_validate(out);
-fprintf('Open build/FourHoursEMS.slx and run the built-in two-day example.\n');
+report.community=fh_validate_community(out,fh_fixture());
+fprintf('Open build/FourHoursEMS.slx or build/FourHoursFeeder.slx for the two-day examples.\n');
 end

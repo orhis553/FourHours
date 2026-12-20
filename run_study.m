@@ -8,4 +8,6 @@ assert(isfile(fullfile(cache,'year_2010.mat')),'Prepare the three meter years fi
 fh_bank(cache);
 fh_calibrate(cache);
 fh_audit(cache,fullfile(cache,'matlab_audit'));
+fh_feeder(cache);
+fh_numerics(cache);
 end

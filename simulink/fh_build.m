@@ -5,9 +5,10 @@ function file = fh_build(out,c)
 if nargin<1, out=fullfile(pwd,'build'); end
 if nargin<2, a=fh_cases(); c=a(1); end
 if ~isfolder(out), mkdir(out); end
-m='FourHoursEMS';
+community=isfield(c,'homes') && c.homes>1;
+if community, m='FourHoursFeeder'; else, m='FourHoursEMS'; end
 if bdIsLoaded(m)
-    error('Close the open FourHoursEMS model before regenerating it.');
+    error('Close the open %s model before regenerating it.',m);
 end
 load_system('simulink');
 new_system(m);
@@ -25,10 +26,21 @@ sub(m,'Grid relay',[245 148 405 272],[0.83 0.925 1]);
 sub(m,'Dispatch',[485 140 655 285],[0.77 0.94 0.89]);
 sub(m,'AC-DC battery',[735 152 900 273],[1 0.914 0.735]);
 sub(m,'Power balance',[990 137 1150 288],[0.85 0.9 0.98]);
+if community
+    sub(m,'Shared limit',[715 142 890 277],[0.96 0.855 0.92]);
+    fh_limit_blocks([m '/Shared limit']);
+end
 relay([m '/Grid relay']);
 dispatch([m '/Dispatch']);
 battery([m '/AC-DC battery']);
 ledger([m '/Power balance']);
+if community
+    n=c.homes;
+    set_param([m '/Grid relay/Six channels'],'Outputs',mat2str([n n 1 n n n]));
+    set_param([m '/Grid relay/Zero'],'Value',sprintf('zeros(1,%d)',n));
+    set_param([m '/Grid relay/Full'],'Value',sprintf('eh_cap*ones(1,%d)',n));
+    set_param([m '/Power balance/Zero'],'Value',sprintf('zeros(1,%d)',n));
+end
 add(m,'Discrete/Unit Delay','Stored energy',[715 380 795 427], ...
     'SampleTime','1800','InitialCondition','fh_initial','Orientation','left');
 add(m,'Signal Routing/Mux','Trace',[1230 126 1236 315],'Inputs','6','ShowName','off');
@@ -38,7 +50,13 @@ add(m,'Sinks/Scope','Scope',[1325 307 1375 349]);
 wire(m,'Meter and bids/1','Grid relay/1');
 wire(m,'Grid relay/1','Dispatch/1');
 wire(m,'Grid relay/2','Dispatch/2');
-wire(m,'Dispatch/1','AC-DC battery/1');
+if community
+    wire(m,'Dispatch/1','Shared limit/1');
+    wire(m,'Grid relay/1','Shared limit/2');
+    wire(m,'Shared limit/1','AC-DC battery/1');
+else
+    wire(m,'Dispatch/1','AC-DC battery/1');
+end
 wire(m,'AC-DC battery/1','Power balance/2');
 wire(m,'AC-DC battery/2','Stored energy/1');
 wire(m,'Stored energy/1','Dispatch/3');
@@ -53,7 +71,12 @@ wire(m,'AC-DC battery/2','Trace/5');
 wire(m,'Stored energy/1','Trace/6');
 wire(m,'Trace/1','Audit log/1');
 wire(m,'Trace/1','Scope/1');
-label(m,'FOURHOURS     /     Home battery dispatch and island operation',[35 16],17);
+if community
+    label(m,'FOURHOURS     /     Eight solar homes sharing one import limit',[35 16],17);
+    label(m,'A common multiplier adjusts only grid-funded charging.',[900 55],11);
+else
+    label(m,'FOURHOURS     /     Home battery dispatch and island operation',[35 16],17);
+end
 label(m,'30 min per sample     |     AC flows in kWh     |     DC state in usable kWh',[35 55],11);
 label(m,'Grid down: serve critical demand, isolate the meter and curtail excess PV.',[35 474],11);
 label(m,'Log order: import, shortfall, spill, charge, next state, entry state.',[835 474],11);
@@ -75,6 +98,7 @@ assignin(w,'eh_limit',p.power*p.dt);
 assignin(w,'eh_ec',p.etaC);
 assignin(w,'eh_ed',p.etaD);
 assignin(w,'eh_critical',p.critical);
+if isfield(c,'ceiling'), assignin(w,'fh_allowance',c.ceiling*p.dt); end
 end
 
 function relay(s)
@@ -172,6 +196,9 @@ add(s,'Ports & Subsystems/Subsystem',n,pos,'BackgroundColor',mat2str(color),'Fon
 Simulink.SubSystem.deleteContents([s '/' n]);
 end
 function add(s,path,n,pos,varargin)
+if strcmp(s,'FourHoursFeeder') && pos(1)>=700 && ~strcmp(n,'Shared limit')
+    pos=pos+[265 0 265 0];
+end
 add_block(['simulink/' path],[s '/' n],'Position',pos,varargin{:});
 end
 function in(s,n,k,x,y)
