@@ -21,14 +21,18 @@ pol.flat = flat;
 pol.home = f.home;
 pol.residual = zeros(4,p.cycles);
 pol.convexError = 0;
-offset = (0:H-1)*K;
+pol.iterations = zeros(4,H);
+pol.finalChange = zeros(4,H);
 for season = 1:4
     slots = (season-1)*48+(1:48);
     V = zeros(K,H);
+    active = 1:H;
     if flat
         meanHinge = mean(f.hinge(cut+1:end,:,slots),3);
     end
     for pass = 1:p.cycles
+        h = numel(active);
+        offset = (0:h-1)*K;
         anchor = V;
         for k = 48:-1:1
             t = slots(k);
@@ -43,18 +47,18 @@ for season = 1:4
             ib = 1+sum(dv <= -dx*slopes(1)+1e-12,1);
             id = 1+sum(dv <= -dx*slopes(2)+1e-12,1);
             is = 1+sum(dv <= -dx*slopes(3)+1e-12,1);
-            buy = reshape(x(ib),1,H);
-            hold = reshape(x(id),1,H);
-            solar = reshape(x(is),1,H);
+            buy = reshape(x(ib),1,h);
+            hold = reshape(x(id),1,h);
+            solar = reshape(x(is),1,h);
             assert(all(buy<=hold & hold<=solar));
-            pol.buy(t,:) = buy;
-            pol.hold(t,:) = hold;
-            pol.solar(t,:) = solar;
+            pol.buy(t,active) = buy;
+            pol.hold(t,active) = hold;
+            pol.solar(t,active) = solar;
             % Integrate over a stratified empirical net-demand distribution.
             % Split by scenario to bound memory on laptops.
-            value = zeros(K,H);
+            value = zeros(K,h);
             for q = 1:Q
-                net = f.net(1,:,q,t);
+                net = f.net(1,active,q,t);
                 [next,g] = fh_step(x,net,buy,hold,solar,p);
                 pos = min(K-1,max(0,(next-x(1))/dx));
                 left = min(K-2,floor(pos));
@@ -67,9 +71,9 @@ for season = 1:4
             V = value/Q;
             if lambda>0
                 if flat
-                    V = V+lambda*meanHinge;
+                    V = V+lambda*meanHinge(:,active);
                 else
-                    V = V+lambda*f.hinge(cut+1:end,:,t);
+                    V = V+lambda*f.hinge(cut+1:end,active,t);
                 end
             end
             V = V - V(end,:);
@@ -78,11 +82,19 @@ for season = 1:4
                 pol.convexError = max(pol.convexError,-min(curv(:)));
             end
         end
-        pol.residual(season,pass) = max(abs(V(:)-anchor(:)));
-        if pol.residual(season,pass) < 1e-9
+        % A few low-throughput homes require many more daily sweeps.
+        % Keep every unconverged column active and stop each converged one.
+        change = max(abs(V-anchor),[],1);
+        pol.finalChange(season,active) = change;
+        pol.iterations(season,active) = pass;
+        pol.residual(season,pass) = max(pol.finalChange(season,:));
+        keep = change >= p.periodTol;
+        if ~any(keep)
             pol.residual(season,pass:end) = pol.residual(season,pass);
             break
         end
+        V = V(:,keep);
+        active = active(keep);
     end
 end
 assert(pol.convexError<1e-7,'Loss of value convexity. Check dynamics and grid.');

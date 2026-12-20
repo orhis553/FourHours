@@ -10,4 +10,5 @@ fh_calibrate(cache);
 fh_audit(cache,fullfile(cache,'matlab_audit'));
 fh_feeder(cache);
 fh_numerics(cache);
+fh_horizon_check(cache);
 end

@@ -27,6 +27,8 @@ for i=1:numel(plan)
     end
     tick = tic;
     pol = fh_fit(f,p,z.lambda,z.floor,z.flat);
+    assert(all(pol.finalChange(:)<p.periodTol), ...
+        'Period tolerance missed for %s. Inspect the affected households.',z.key);
     pol.key = z.key;
     pol.p = p;
     fh_save(path,'pol',pol);
