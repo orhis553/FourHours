@@ -1,0 +1,80 @@
+{
+  "archive_sha256": "5a766f52b6c8b3b72730380f4422e478934bc94640a4b089dd0e0e3c055c5d82",
+  "url": "https://pierreh.eu/downloads/Ausgrid_solar_home_data.zip",
+  "years": [
+    {
+      "first_day": "2010-07-01",
+      "days": 365,
+      "households": 300,
+      "half_hours": 17520,
+      "missing_primary_rows": 0,
+      "homes_with_missing_primary": [],
+      "nonactual_home_days": 0,
+      "nonactual_main_days": 0,
+      "all_actual_main_homes": 300,
+      "homes_with_cl": 139,
+      "partial_cl_missing_days": 0,
+      "counts": {
+        "CL_actual": 50735,
+        "GC_actual": 109500,
+        "GG_actual": 109500
+      },
+      "mean_use_kwh": 6979.513141750425,
+      "mean_pv_kwh": 2118.5762070094834,
+      "load_kwh": 1828903.0494338032,
+      "pv_kwh": 635572.862102845
+    },
+    {
+      "first_day": "2011-07-01",
+      "days": 366,
+      "households": 300,
+      "half_hours": 17568,
+      "missing_primary_rows": 0,
+      "homes_with_missing_primary": [],
+      "nonactual_home_days": 222,
+      "nonactual_main_days": 57,
+      "all_actual_main_homes": 294,
+      "homes_with_cl": 139,
+      "partial_cl_missing_days": 170,
+      "counts": {
+        "CL_actual": 50682,
+        "CL_NA": 22,
+        "GC_actual": 109744,
+        "GC_NA": 56,
+        "GG_actual": 109778,
+        "GG_NA": 22
+      },
+      "mean_use_kwh": 6596.342088386129,
+      "mean_pv_kwh": 2083.1800337015375,
+      "load_kwh": 1721699.6654189562,
+      "pv_kwh": 624954.0101104613
+    },
+    {
+      "first_day": "2012-07-01",
+      "days": 365,
+      "households": 300,
+      "half_hours": 17520,
+      "missing_primary_rows": 162,
+      "homes_with_missing_primary": [
+        2
+      ],
+      "nonactual_home_days": 935,
+      "nonactual_main_days": 365,
+      "all_actual_main_homes": 269,
+      "homes_with_cl": 138,
+      "partial_cl_missing_days": 651,
+      "counts": {
+        "CL_actual": 49717,
+        "CL_NA": 2,
+        "GC_actual": 109136,
+        "GC_NA": 283,
+        "GG_actual": 109273,
+        "GG_NA": 146
+      },
+      "mean_use_kwh": 6386.663808610864,
+      "mean_pv_kwh": 2181.0004570549977,
+      "load_kwh": 1676277.8554780814,
+      "pv_kwh": 654300.1371164992
+    }
+  ]
+}

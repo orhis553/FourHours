@@ -2,5 +2,6 @@
 *.slx binary
 *.mat binary
 *.png binary
+*.pdf binary
 *.mp4 binary
 *.zip binary

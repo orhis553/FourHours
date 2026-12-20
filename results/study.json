@@ -1,0 +1,11 @@
+{
+  "strict_homes": 264,
+  "complete_homes": 299,
+  "starts_per_home": 17513,
+  "year_start": "2012-07-01",
+  "year_end": "2013-06-30",
+  "pv_only_aud": 1528.5398509848437,
+  "pv_only_coincident_peak_kw": 659.9559999999999,
+  "full_unmet_wh": 11.457175512152018,
+  "input_archive": "5a766f52b6c8b3b72730380f4422e478934bc94640a4b089dd0e0e3c055c5d82"
+}

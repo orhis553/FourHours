@@ -1,0 +1,86 @@
+:root{--ink:#102c3a;--sub:#526b75;--line:#d8e3e4;--sea:#007869;--mint:#65e6bf;--pale:#e7f6ef;--orange:#bd502e;--cloud:#f2f6f4;--paper:#fff;--navy:#0f2938;--sky:#3e63b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cloud);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button,input,summary{cursor:pointer}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid #3774be;outline-offset:4px}
+button{background:none;border:1px solid var(--line);padding:9px 14px;border-radius:9px;font-weight:600}
+button:hover{background:#deeeea}
+button:active{transform:translateY(1px)}
+.frame{max-width:1250px;padding:0 38px;margin:auto}
+header{background:var(--navy);color:white}
+header .frame,#brand,nav,.line,.actions,#tools>div,#legend,#badge,footer{display:flex;align-items:center}
+header .frame,.line,#tools>div,footer{justify-content:space-between;gap:14px}
+header .frame{height:76px}
+#brand{font-size:25px;font-weight:740;letter-spacing:-1px;gap:12px}
+#brand small{font-size:11px;letter-spacing:1.7px;font-weight:600;color:#b5cbd2;text-transform:uppercase;padding-left:17px;margin-left:6px;border-left:1px solid #49616a}
+nav{gap:9px}
+nav button{border:1px solid transparent;font-size:14px;color:#c0d7dc;border-radius:99px;padding:9px 17px}
+nav button:hover{color:white;background:#1b414c}
+nav button[aria-pressed="true"]{color:#092d36;background:var(--mint)}
+main.frame{padding-top:31px;padding-bottom:20px}
+.tag{font:650 11.5px/1.45 "Cascadia Mono",Consolas,monospace;letter-spacing:1.45px;text-transform:uppercase;color:var(--sea)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3vw,43px);line-height:1.14;letter-spacing:-1.65px;margin:8px 0 10px;font-weight:720}
+h2{font-size:20px;letter-spacing:-.5px;font-weight:700;line-height:1.25}
+h3{font-size:15px;letter-spacing:-.2px}
+#lead{font-size:15px;color:var(--sub);max-width:815px}
+.hero{align-items:flex-end;margin-bottom:24px}
+.actions{gap:9px;flex-shrink:0}
+#export{background:var(--sea);color:white;border-color:var(--sea)}
+#export:hover{background:#006154}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:22px 24px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}
+#tools>div{margin-top:22px;font-size:14px}
+#tools input[type=range]{width:100%;margin:12px 0 2px;accent-color:var(--sea);height:19px;display:block}
+#tools output{font-size:16px;line-height:1.1;color:var(--sea);font-weight:740}
+#tools small{display:flex;justify-content:space-between;color:var(--sub);font-size:11px}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+#tools p{font-size:13px;color:var(--sub);line-height:1.55}
+#legend{gap:19px;flex-wrap:wrap;margin:12px 0 5px;color:var(--sub);font-size:13px}
+#legend span,#badge{display:inline-flex;align-items:center;gap:7px}
+#legend i,#badge i{width:10px;height:10px;border-radius:50%;background:var(--sea);display:inline-block}
+#legend .base i{background:var(--orange);border-radius:2px}
+#legend .window i{background:#f8ead1;border:1px solid #d8b479;border-radius:1px}
+#legend .flat i{background:var(--sky);border-radius:2px}
+#badge{font-weight:650;background:var(--pale);color:#086753;border-radius:999px;font-size:12px;padding:6px 11px;text-align:center}
+#badge i{width:7px;height:7px;flex-shrink:0}
+#badge.warn{background:#fff1e8;color:#9e4f20}
+#badge.warn i{background:var(--orange)}
+#chart{display:block;width:100%;height:auto;overflow:visible;margin:6px 0 11px}
+#chart text{font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#note{border-left:3px solid var(--sea);background:#f0f8f5;border-radius:0 10px 10px 0;padding:12px 15px;line-height:1.55;font-size:14px}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:17px}
+.metric h3{color:var(--sub);font-size:13px;font-weight:600}
+.metric strong{font-size:clamp(26px,3.3vw,37px);letter-spacing:-1px;line-height:1.2;display:block;margin:8px 0}
+.metric p{font-size:13px;color:var(--sub)}
+.metric:first-child{background:var(--navy);border-color:var(--navy)}
+.metric:first-child strong{color:var(--mint)}
+.metric:first-child p,.metric:first-child h3{color:#c3d7dd}
+.seg{gap:5px!important}
+.seg button{flex:1;padding:10px 3px}
+#tools button[aria-pressed="true"]{background:var(--pale);border-color:#64bda9;color:var(--sea)}
+.option{text-align:left;display:flex;flex-direction:column;width:100%;margin:11px 0 0;gap:3px}
+.option small{font-size:12px!important;font-weight:400;line-height:1.45}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0;color:var(--sub);font-size:12px}
+footer a{white-space:nowrap;text-decoration:none;font-weight:650}
+footer a:hover{text-decoration:underline}
+details{margin-top:18px}
+summary{font-size:15px;font-weight:650}
+details p{max-width:960px;margin-top:10px;color:var(--sub);font-size:14px}
+@media(max-width:950px){
+ .frame{padding:0 22px}.grid{grid-template-columns:minmax(0,1fr) 276px;gap:12px}.box{padding:19px}
+ #brand small{display:none}.actions{margin-top:8px}.hero{align-items:flex-start;flex-direction:column;gap:7px}
+ #legend{gap:12px}.metric h3{font-size:12px}h1{font-size:36px}#metrics{gap:12px}#tools>div{margin-top:14px}}
+@media(max-width:740px){
+ header .frame{height:auto;flex-wrap:wrap;padding:17px 16px 13px;gap:12px}nav{width:100%;gap:5px}
+ nav button{flex:1;font-size:13px;padding:9px 4px;white-space:nowrap}#brand small{display:inline}
+ .frame{padding:0 14px}main.frame{padding-top:23px}.grid{grid-template-columns:1fr}
+ .hero{margin-bottom:16px;gap:2px}.box{padding:17px 15px;border-radius:15px}
+ h1{font-size:31px;letter-spacing:-1.1px}h2{font-size:18px}#badge{font-size:11px;padding:5px 8px}
+ #lead{font-size:14px}#legend{font-size:12px;gap:9px}#chart{margin:8px 0}
+ #metrics{grid-template-columns:1fr;gap:10px}.metric{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+ .metric h3{font-size:14px}.metric strong{text-align:right;font-size:27px;margin:0}.metric p{grid-column:1/-1;margin-top:4px}
+ footer{align-items:flex-start;flex-direction:column}#tools>div{margin-top:17px}
+ .line>h2{max-width:65%}.actions button{font-size:13px}#note{font-size:13px}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FourHours · Battery replay lab</title>
+<style>{{STYLE}}</style></head>
+<body>
+<header><div class="frame">
+<div id="brand"><svg width="39" height="34" viewBox="0 0 40 34" aria-hidden="true">
+<path d="M3 28V9l10-6 11 6v19z M13 12v7h16v10h8" stroke="#69e5bf" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="35" cy="10" r="4" fill="#ffb46c"/></svg>FourHours<small>Replay lab</small></div>
+<nav aria-label="Replay sections"><button data-view="home">One home</button><button data-view="feeder">Eight homes</button><button data-view="study">Meter study</button></nav>
+</div></header>
+<main class="frame">
+<div class="line hero"><div><div class="tag" id="kicker"></div><h1 id="title"></h1><p id="lead"></p></div>
+<div class="actions"><button id="reset">Reset</button><button id="export">Export CSV ↓</button></div></div>
+<div class="grid">
+<section class="box plot">
+<div class="line"><h2 id="chartTitle"></h2><span id="badge"></span></div>
+<div id="legend"></div><div id="wrap"><svg role="img" aria-label="Simulation chart" id="chart"></svg></div>
+<p id="note" aria-live="polite"></p></section>
+<section class="box" id="tools" aria-label="Scenario settings"></section>
+</div>
+<section id="metrics" aria-live="polite"></section>
+<details class="box"><summary>How the numbers are calculated</summary><div id="method"></div></details>
+<footer><span>FourHours · Project 250 · MathWorks Global Student Challenge 2026<br>Offline replay. Changes stay in your browser.</span>
+<a target="_blank" rel="noopener" href="https://github.com/orhis553/FourHours">Code, models and evidence ↗</a></footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>{{ENGINE}}</script>
+<script>{{VIEWS}}</script>
+</body></html>

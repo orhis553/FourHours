@@ -1,0 +1,4 @@
+constraint,peak_kw,limited_intervals,excess_intervals,infeasible_intervals,mean_bill_aud,unmet_wh
+none,900.7440107341,0,0,0,1055.304627968,74.64506453858
+100pct_training_peak,693.028,422,0,0,1055.298410044,74.96242492927
+80pct_training_peak,563.851640625,1192,1,1,1055.154686829,76.4968368913

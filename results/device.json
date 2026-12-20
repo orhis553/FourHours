@@ -1,0 +1,14 @@
+{
+  "compiler": "clang version 14.0.6",
+  "compiler_flags": "-std=c11 -O2 -Wall -Wextra -Werror",
+  "policy_bytes": 1152,
+  "self_checks": 7,
+  "signals": 5,
+  "steps": 192,
+  "max_host_native_kwh": 1.021405182655144e-14,
+  "quantized_bill_aud": 1055.3055160518131,
+  "quantized_loss_wh": 74.64397503175132,
+  "quantized_intact_pct": 92.11241778834425,
+  "bill_delta_aud": 0.000888083638756143,
+  "loss_delta_wh": -0.0010895068249539008
+}

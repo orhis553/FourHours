@@ -1,0 +1,13 @@
+{
+  "seed": 20261220,
+  "replicates": 10000,
+  "paired_unit": "household",
+  "block_length_days": 14,
+  "temporal_block_reduction_pct": [
+    29.85087758840413,
+    34.79526223825667
+  ],
+  "matched_aud": 1055.3046279681744,
+  "interpolated_fixed_wh": 107.96113291664997,
+  "descriptive_matched_reduction_pct": 30.85931712461275
+}

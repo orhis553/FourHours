@@ -1,0 +1,11 @@
+case,netting,lossless,infinite_power,infinite_storage,wrong_eta,short_window
+early_deficit,1,0,0,0,0,0
+early_surplus,0,0,0,0,0,0
+inverter_peak,1,0,1,0,0,0
+clipped_sun,1,1,1,0,1,0
+full_then_dark,1,1,0,1,1,0
+dc_boundary,0,0,0,0,0,0
+conversion,0,1,0,0,1,0
+last_sample,0,1,0,0,1,1
+empty_night,0,0,0,0,0,1
+quiet_bus,0,0,0,0,0,0

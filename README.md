@@ -2,43 +2,69 @@
 
 **How much charge should a solar home keep for the next four hours?**
 
-[Global Student Challenge 2026](https://www.mathworks.com/academia/students/competitions/student-challenge/global-student-challenge.html) · Sustainability and Renewable Energy · [Project 250, Intelligent Energy Management Systems for Smart Grids](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Intelligent%20Energy%20Management%20Systems%20for%20Smart%20Grids)
+[Global Student Challenge 2026](https://www.mathworks.com/academia/students/competitions/student-challenge/global-student-challenge.html) · Sustainability and Renewable Energy · [MathWorks Project 250](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Intelligent%20Energy%20Management%20Systems%20for%20Smart%20Grids) · Intelligent Energy Management Systems for Smart Grids
 
-A solar home can discharge at the evening peak to reduce its bill. If the grid fails ten minutes later, how much energy remains for essential loads? FourHours learns the cost of that choice at each half hour. The device receives three stored-energy thresholds, meters net demand and reacts locally even when the grid disconnects.
+A home battery can cut the evening bill by discharging now. That same energy may be needed if the grid fails half an hour later. FourHours learns a reserve for each time of day, then uses three thresholds to decide whether to buy, hold or absorb spare solar power. A shared limit keeps simultaneous grid charging from creating a new peak.
 
-## Try the model
+**[Download the project](https://github.com/orhis553/FourHours/archive/refs/heads/main.zip)** · [Four-page engineering brief](docs/FourHours.pdf) · [Walkthrough](docs/reproduce.md) · [See the native verification run](https://github.com/orhis553/FourHours/actions/runs/50598259223) · [Read the engineering details](docs/engineering.md)
 
-Open the project root in MATLAB with Simulink and run
+## Start with one outage
 
-```matlab
+Unzip the project and open **[demo/replay.html](demo/replay.html)** in a browser. It is self-contained. At 19:30, the simulated price-only battery has 0.80 kWh left. FourHours has 1.30 kWh. The four-hour shortfall falls from **643 Wh to 168 Wh** in this synthetic example. Move the outage to 23:30 and let it cross midnight, switch to eight homes or inspect the full-year comparison.
+
+For MATLAB and Simulink, open either ready-to-run model or rebuild both in the repository root.
+
+~~~matlab
 report = run_demo();
 open_system(fullfile('build','FourHoursEMS.slx'))
-```
+~~~
 
-The self-contained example uses a synthetic two-day trace. It builds a native block diagram, compares six signals with a separate chronological implementation, and writes the results to `build/`. In GNU Octave or MATLAB without Simulink, the same command exercises only the numerical reference. The manual **Native MATLAB and Simulink verification** run uses only project-generated commissioning inputs.
+[Single home · 71 blocks](models/FourHoursEMS.slx) · [Eight homes · 90 blocks](models/FourHoursFeeder.slx) · [Native trace data](results/native/)
 
-## Method
+![Native Simulink model with grid relay, threshold dispatch, AC-DC battery and power balance](docs/figures/overview.png)
 
-For an outage starting with usable DC energy `x`, the shortfall is exactly `b + etaD * max(r - x, 0)` under the stated discrete plant. The backward pass finds both the unavoidable AC deficit `b` and the storage breakpoint `r`. This makes it possible to evaluate the consequence of an interruption at every boundary without letting future meter readings enter the dispatch decision.
+## What happened over the test year?
 
-MATLAB fits quarter-by-clock empirical risk curves and solves a stochastic storage problem on a 51-point state grid. A household-specific fixed reserve is re-optimized with the same prices, battery and bill allowance. Simulink implements the grid relay, threshold controller, inverter constraints, DC feedback and AC balance using ordinary blocks. The synthetic demonstration is separate from the three-year meter study.
+We replayed separately metered general demand and rooftop PV from 264 [Ausgrid solar homes](data/README.md). The first year fits the controller, the second calibrates its spending allowance, and the third evaluates independent dispatch trajectories. We started one hypothetical four-hour outage at every eligible half-hour boundary, giving 4,623,432 overlapping windows. The meter data are historical. The battery, critical demand share, interruptions and rates are modeled.
 
-## Evidence and reproduction
+| Test-year outcome | Tuned fixed reserve | FourHours |
+|---|---:|---:|
+| Mean unserved energy per four-hour interruption | 110.58 Wh | **74.65 Wh** |
+| Windows with full critical service | 88.96% | **92.11%** |
+| Mean annual variable bill per home | A$1,052.89 | A$1,055.30 |
+| Equivalent full battery cycles | 358.9 | 393.3 |
 
-The study uses general demand and separately metered PV from the [Ausgrid Solar home electricity data archive](https://pierreh.eu/ausgrid-solar-data/), originally released by Ausgrid. Fit, monetary calibration and chronological evaluation use successive July-to-June years from 2010 through 2013. Only the measured inputs come from the archive. Tariffs, battery operation, the critical-load fraction and interruptions are scenarios.
+At the same 2% calibration allowance, FourHours reduced mean shortfall by **32.5%** (paired household 95% interval of 29.5–35.5%). The next year's bill was A$2.41 higher per home. Shortfall fell for 252 homes and rose for 12. A 50% fixed reserve served more demand at an additional A$146.18 per year relative to FourHours. Battery wear has a separate cost.
 
-Run `python analysis/prepare.py` and `python analysis/export_meters.py` with NumPy and SciPy, then call `run_study` from the project root. The source archive is retrieved into the ignored cache. See the [data notes](data/README.md).
+![Testing five allowances for three policy families](docs/figures/tradeoff.png)
 
-## Generative AI
+The virtual aggregate reached 900.74 kW when many batteries began charging together. Scaling only grid-funded charging held the peak to the training-year reference of **693.03 kW**, with 0.32 Wh more shortfall per simulated interruption. The [feeder experiment](docs/findings.md#a-feeder-constraint-changes-the-decision) also reports what happens when the limit is infeasible.
 
-OpenAI Codex developed the implementation, proposed counterexamples and checked the engineering calculations. [AI design notes](ai/design-notes.md) connect these tasks to reproducible cases and seeded defects. Ten hand-computable scenarios catch six deliberately altered rules. The independent numerical suite also checks 184,320 island trajectories and 400 one-step optimization problems.
+[All results, sensitivity and failure cases](docs/findings.md) · [Reproduction guide](docs/reproduce.md) · [Machine-readable evidence](results/) · [Data and attribution](data/README.md)
+
+## How it works
+
+1. **Turn each interruption into a curve.** A backward pass reduces a sequence of load and sunlight to a breakpoint and the AC loss that remains even at full charge. It accounts for power clipping, conversion losses, saturation and timing.
+2. **Choose a reserve, then act locally.** MATLAB solves a periodic stochastic storage problem from 192 empirical time profiles per home. The resulting three thresholds per slot fit in a [1,152-byte device table](device/fourhours.h). The controller needs the current net load, battery state and clock.
+3. **Coordinate charging.** Simulink implements isolation, power constraints, conversion, feedback and feeder sharing using native blocks. If ordinary demand alone exceeds the allowed import, the model reports the violation.
+4. **Check the result.** Native MATLAB R2025b and Simulink ran both models across 17 scenarios and checked 16,608 numerical values. Native MATLAB also exercised the full fitting and calibration workflow on generated data. The historical study ran locally from the same MATLAB source under GNU Octave 11.3.0 with an independent Python replay.
+
+## How generative AI contributed
+
+OpenAI Codex developed the implementation, adversarial cases, analysis and presentation. One pair of generated tests reversed the order of a load pulse and sunlight. Both traces had identical totals but different unmet demand. This pair exposes an error in whole-window netting. Ten executable cases caught all six injected faults. A numerical audit also detected a convergence problem in a small subset of homes, leading to per-household stopping and a complete rerun.
+
+The [AI record](ai/design-notes.md) links the design tasks to [case inputs](ai/cases.json), [the test harness](tests/test_fourhours.m) and [the fault matrix](results/native/fault_matrix.csv). There is no model call in the operational loop.
 
 ## Project map
 
-| Folder | Contents |
+| Path | Purpose |
 |---|---|
-| `matlab/` | Outage algebra, policy optimization, monetary calibration and chronological replay |
-| `simulink/` | Model builder and signal-by-signal validation |
-| `analysis/` | Data preparation and independent analysis |
-| `tests/`, `ai/` | Test oracles, fault injection and AI contribution record |
-| `data/` | Data provenance and handling rules |
+| [matlab](matlab/) | Outage recurrence, optimization, calibration and annual replay |
+| [simulink](simulink/) · [models](models/) | Build scripts, validation and standalone SLX models |
+| [analysis](analysis/) | Meter preparation, independent AC-side evaluation and figures |
+| [device](device/) | Portable C11 controller and host test driver |
+| [demo](demo/) | Offline interactive replay, source and compiled HTML |
+| [ai](ai/) · [tests](tests/) | Adversarial scenarios and automated checks |
+| [docs](docs/) · [results](results/) | Derivation, verification, trade-offs, figures and CSVs |
+
+The design is a simulation study. A [pilot plan](docs/engineering.md#what-a-pilot-would-measure) identifies the measurements and inverter tests needed before field use.
