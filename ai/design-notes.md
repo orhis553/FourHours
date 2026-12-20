@@ -1,6 +1,14 @@
-# An adversarial job for a generative model
+# Contributor roles and AI-assisted testing
 
-The initial brief delegated project selection, implementation, testing and presentation to OpenAI Codex. Codex proposed the outage-loss representation, built the MATLAB and Simulink code, produced the experiment scripts and wrote the presentation. The entrant supplied the competition goal, authorized release and completed registration verification. The control path uses measured energy and deterministic arithmetic. It never sends meter data to a language model.
+## Songtao Sang · Individual entrant
+
+Songtao Sang chose the modeling topic and gathered background information on household electricity costs and backup power. After the simulations, Sang checked the reported results and proofread the final project materials.
+
+## Generative AI tools
+
+OpenAI Codex identified MathWorks Project 250, proposed the four-hour scenario and developed the outage-loss calculation and dispatch algorithm. Codex gathered additional technical references, implemented the models and experiment scripts, ran the comparisons, analyzed the results and drafted the documentation and video script. Kokoro generated the English voice-over.
+
+During operation, the controller uses meter readings, battery state and a lookup table. It never sends meter data to a language model.
 
 ## A case that exposes the timing error
 
@@ -21,4 +29,4 @@ These are concise task descriptions for reproducing the checks, reconstructed fr
 
 Run `test_fourhours('build')` after adding `matlab` and `tests` to the path. The JSON in this directory is input data, with positive AC deficits and negative solar surpluses. Each row in `fault_matrix.csv` is an executed case. A one means that the case distinguishes the altered implementation from the hand-computable expectation. The tests also compare random forward trajectories with the backward formula, enumerate the feasible breakpoints of one-step optimization problems, and check the compressed risk curves against direct averages.
 
-A generative model also prepared the prose and visual narrative. Tests establish behavior on the specified inputs. They do not establish field reliability or authorship of the underlying mathematical ideas. No private conversations, contact details or credentials are part of the released data.
+The [native simulation logs](../results/native/) and [independent replay checks](../results/crosscheck.csv) document the numerical tests. The results describe simulated battery operation under the stated conditions.

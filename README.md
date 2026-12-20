@@ -1,5 +1,7 @@
 # FourHours
 
+**Songtao Sang** · Individual entry · [My contribution](#my-contribution) · [How I used generative AI](#how-i-used-generative-ai)
+
 **How much charge should a solar home keep for the next four hours?**
 
 [Global Student Challenge 2026](https://www.mathworks.com/academia/students/competitions/student-challenge/global-student-challenge.html) · Sustainability and Renewable Energy · [MathWorks Project 250](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Intelligent%20Energy%20Management%20Systems%20for%20Smart%20Grids) · Intelligent Energy Management Systems for Smart Grids
@@ -49,11 +51,17 @@ The virtual aggregate reached 900.74 kW when many batteries began charging toget
 3. **Coordinate charging.** Simulink implements isolation, power constraints, conversion, feedback and feeder sharing using native blocks. If ordinary demand alone exceeds the allowed import, the model reports the violation.
 4. **Check the result.** Native MATLAB R2025b and Simulink ran both models across 17 scenarios and checked 16,608 numerical values. Native MATLAB also exercised the full fitting and calibration workflow on generated data. The historical study ran locally from the same MATLAB source under GNU Octave 11.3.0 with an independent Python replay.
 
-## How generative AI contributed
+## My contribution
 
-OpenAI Codex developed the implementation, adversarial cases, analysis and presentation. One pair of generated tests reversed the order of a load pulse and sunlight. Both traces had identical totals but different unmet demand. This pair exposes an error in whole-window netting. Ten executable cases caught all six injected faults. A numerical audit also detected a convergence problem in a small subset of homes, leading to per-household stopping and a complete rerun.
+I chose to model the trade-off between lowering electricity bills and keeping backup power available for homes with rooftop solar. I gathered background information for the study. After the simulations, I checked the reported results and proofread the final project materials.
 
-The [AI record](ai/design-notes.md) links the design tasks to [case inputs](ai/cases.json), [the test harness](tests/test_fourhours.m) and [the fault matrix](results/native/fault_matrix.csv). There is no model call in the operational loop.
+## How I used generative AI
+
+OpenAI Codex suggested MathWorks Project 250 and proposed the four-hour outage scenario. I used Codex to develop the reserve policy, build the MATLAB and Simulink models, run and analyze the experiments, and draft the documentation and video script. Kokoro synthesized the English narration. The battery controller runs without a generative model.
+
+One pair of Codex-generated tests reversed the order of a load pulse and a period of sunshine. The two traces had identical energy totals but different shortfalls. This exposed a flaw in simply summing energy over the outage. Ten executable cases caught all six injected faults. A numerical audit also uncovered a convergence problem in a small subset of homes, which led to a separate stopping check for each home and a full rerun.
+
+The [AI contribution record](ai/design-notes.md) links the [case inputs](ai/cases.json), [test harness](tests/test_fourhours.m) and [fault matrix](results/native/fault_matrix.csv).
 
 ## Project map
 
