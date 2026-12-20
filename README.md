@@ -8,6 +8,8 @@
 
 A home battery can cut the evening bill by discharging now. That same energy may be needed if the grid fails half an hour later. FourHours learns a reserve for each time of day, then uses three thresholds to decide whether to buy, hold or absorb spare solar power. A shared limit keeps simultaneous grid charging from creating a new peak.
 
+**[Watch the 4:22 project video on Bilibili](https://www.bilibili.com/video/BV1rpUsz5ERm/)** · English narration with English and Chinese captions. The Simulink walkthrough starts at 00:48, the Codex test cases at 01:09 and the meter study results at 02:52.
+
 **[Download the project](https://github.com/orhis553/FourHours/archive/refs/heads/main.zip)** · [Four-page engineering brief](docs/FourHours.pdf) · [Walkthrough](docs/reproduce.md) · [See the native verification run](https://github.com/orhis553/FourHours/actions/runs/50598259223) · [Read the engineering details](docs/engineering.md)
 
 ## Start with one outage
