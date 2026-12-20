@@ -1,0 +1,11 @@
+/build/
+/cache/
+*.asv
+*.m~
+*.slxc
+slprj/
+__pycache__/
+*.py[cod]
+*.part
+*.writing.mat
+.DS_Store

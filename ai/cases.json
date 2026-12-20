@@ -1,0 +1,12 @@
+[
+  {"id":"early_deficit", "initial":0,   "net":[0.95,-1.20,0,0,0,0,0,0], "loss":0.95, "question":"Can later sunlight erase a missed load?"},
+  {"id":"early_surplus", "initial":0,   "net":[-1.20,0.95,0,0,0,0,0,0], "loss":0, "question":"What if exactly the same two increments arrive in reverse order?"},
+  {"id":"inverter_peak", "initial":5,   "net":[1.75,0,0,0,0,0,0,0], "loss":0.5, "question":"Does a full battery remove the AC power constraint?"},
+  {"id":"clipped_sun",   "initial":0,   "net":[-2.9,1.25,0,0,0,0,0,0], "loss":0.121875, "question":"How much of an intense half-hour of sunshine fits through the inverter?"},
+  {"id":"full_then_dark","initial":5,   "net":[-2,1.25,1.25,1.25,1.25,0.95,0,0], "loss":1.2, "question":"Does spilled sunlight become phantom storage?"},
+  {"id":"dc_boundary",  "initial":1,   "net":[0.95,0,0,0,0,0,0,0], "loss":0, "question":"Does a one kWh DC state deliver exactly 0.95 kWh AC?"},
+  {"id":"conversion",   "initial":1,   "net":[1.25,0,0,0,0,0,0,0], "loss":0.3, "question":"Does the meter count conversion loss on the correct side of the inverter?"},
+  {"id":"last_sample",  "initial":0.2, "net":[0,0,0,0,0,0,0,1.1], "loss":0.91, "question":"Is the final half hour included in a four-hour event?"},
+  {"id":"empty_night",  "initial":0,   "net":[0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2], "loss":1.6, "question":"Does the controller invent a grid top-up while isolated?"},
+  {"id":"quiet_bus",    "initial":5,   "net":[0,0,0,0,0,0,0,0], "loss":0, "question":"Is an idle battery stationary?"}
+]
