@@ -48,6 +48,10 @@ j=fopen(fullfile(out,'native.json'),'w'); assert(j>=0);
 fprintf(j,'%s\n',jsonencode(report)); fclose(j);
 disp(report);
 % Export real model canvases for the walkthrough. No GUI capture is required.
+if isunix && ~ismac && isempty(getenv('DISPLAY'))
+    fprintf('Native simulation passed. Set DISPLAY to export the diagrams.\n');
+    return
+end
 targets={m,[m '/Grid relay'],[m '/Dispatch'],[m '/AC-DC battery'],[m '/Power balance']};
 fn={'overview','grid_relay','dispatch','battery','balance'};
 for i=1:numel(targets)
